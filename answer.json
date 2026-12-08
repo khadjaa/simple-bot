@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "update_id": 123456789,
+      "message": {
+        "message_id": 1,
+        "from": {
+          "id": 111111111,
+          "is_bot": false,
+          "first_name": "Ivan",
+          "language_code": "ru"
+        },
+        "chat": {
+          "id": 111111111,
+          "first_name": "Ivan",
+          "type": "private"
+        },
+        "date": 1764432000,
+        "text": "Привет"
+      }
+    }
+  ]
+}

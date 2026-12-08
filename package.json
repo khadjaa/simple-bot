@@ -1,0 +1,13 @@
+{
+  "name": "simple-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node 04-weather-convert-bot/index.mjs",
+    "set-webhook": "node 04-weather-convert-bot/set-webhook.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0"
+  }
+}

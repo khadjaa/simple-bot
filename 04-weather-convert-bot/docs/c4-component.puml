@@ -1,0 +1,41 @@
+@startuml c4-component
+!include <C4/C4_Component>
+
+title Компоненты: Node.js-приложение
+
+System_Ext(telegram, "Telegram", "Bot API")
+System_Ext(weatherapi, "WeatherAPI.com", "Текущая погода")
+System_Ext(frankfurter, "Frankfurter", "Курсы валют")
+
+Container_Boundary(app, "Node.js-приложение") {
+    Boundary(presentation, "presentation") {
+        Component(webhook, "telegram-webhook", "Hono", "POST /webhook: проверяет секрет, разбирает команду, вызывает use case")
+    }
+    Boundary(application, "application") {
+        Component(startUc, "start-use-case", "JS", "Приветствие и список команд")
+        Component(weatherUc, "weather-use-case", "JS", "Проверяет ввод, формирует текст погоды и ошибок")
+        Component(convertUc, "convert-use-case", "JS", "Проверяет ввод, считает сумму в USD, формирует текст")
+        Component(unknownUc, "unknown-command-use-case", "JS", "Ответ на неизвестную команду")
+    }
+    Boundary(adapters, "adapters") {
+        Component(tgClient, "telegram-api-client", "fetch", "sendMessage, setWebhook")
+        Component(weatherClient, "weather-api-client", "fetch", "Текущая погода, возвращает данные")
+        Component(fxClient, "frankfurter-api-client", "fetch", "Курс валюты к USD, возвращает данные")
+    }
+}
+
+Rel(telegram, webhook, "POST /webhook", "HTTPS/JSON")
+Rel(webhook, startUc, "/start")
+Rel(webhook, weatherUc, "/weather")
+Rel(webhook, convertUc, "/convert")
+Rel(webhook, unknownUc, "Остальное")
+Rel(startUc, tgClient, "Отправляет ответ")
+Rel(weatherUc, weatherClient, "Запрашивает погоду")
+Rel(weatherUc, tgClient, "Отправляет ответ")
+Rel(convertUc, fxClient, "Запрашивает курс")
+Rel(convertUc, tgClient, "Отправляет ответ")
+Rel(unknownUc, tgClient, "Отправляет ответ")
+Rel(tgClient, telegram, "HTTPS")
+Rel(weatherClient, weatherapi, "HTTPS/JSON")
+Rel(fxClient, frankfurter, "HTTPS/JSON")
+@enduml

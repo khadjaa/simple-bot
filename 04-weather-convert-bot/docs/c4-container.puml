@@ -1,0 +1,20 @@
+@startuml c4-container
+!include <C4/C4_Container>
+
+title Контейнеры: бот погоды и конвертера валют
+
+Person(user, "Пользователь")
+System_Ext(telegram, "Telegram", "Bot API")
+System_Ext(weatherapi, "WeatherAPI.com", "Текущая погода")
+System_Ext(frankfurter, "Frankfurter", "Курсы валют")
+
+System_Boundary(system, "Бот") {
+    Container(app, "Node.js-приложение", "Node.js 22, Hono", "Принимает webhook от Telegram, обрабатывает команды")
+}
+
+Rel(user, telegram, "Пишет команды")
+Rel(telegram, app, "POST /webhook (через туннель)", "HTTPS/JSON")
+Rel(app, telegram, "sendMessage", "HTTPS")
+Rel(app, weatherapi, "GET /v1/current.json", "HTTPS/JSON")
+Rel(app, frankfurter, "GET /v1/latest", "HTTPS/JSON")
+@enduml

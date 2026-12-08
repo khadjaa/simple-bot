@@ -1,0 +1,17 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title Контекст: бот погоды и конвертера валют
+
+Person(user, "Пользователь", "Пишет боту команды в Telegram")
+System(bot, "Бот", "Отвечает на /start, /weather, /convert")
+System_Ext(telegram, "Telegram", "Доставляет сообщения боту и обратно")
+System_Ext(weatherapi, "WeatherAPI.com", "Текущая погода по городу")
+System_Ext(frankfurter, "Frankfurter", "Курсы валют")
+
+Rel(user, telegram, "Пишет команды")
+Rel(telegram, bot, "Присылает сообщения (webhook)", "HTTPS")
+Rel(bot, telegram, "Отправляет ответы", "HTTPS")
+Rel(bot, weatherapi, "Запрашивает погоду", "HTTPS/JSON")
+Rel(bot, frankfurter, "Запрашивает курс к USD", "HTTPS/JSON")
+@enduml
